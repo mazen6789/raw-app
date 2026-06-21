@@ -1,0 +1,44 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Unsigned IPA
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build & Archive App (No Signing)
+        run: |
+          xcodebuild archive \
+            -project RawCameraApp.xcodeproj \
+            -scheme RawCameraApp \
+            -configuration Release \
+            -archivePath build/RawCameraApp.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package as Unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/RawCameraApp.xcarchive/Products/Applications/RawCameraApp.app build/Payload/
+          cd build
+          zip -r RawCameraApp.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RawCameraApp-Unsigned-IPA
+          path: build/RawCameraApp.ipa

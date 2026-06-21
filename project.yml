@@ -1,0 +1,20 @@
+name: RawCameraApp
+options:
+  bundleIdPrefix: com.rawcamera
+targets:
+  RawCameraApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - CameraManager.swift
+      - ContentView.swift
+      - MovieRecorder.swift
+      - RawVideoCameraApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rawcamera.RawCameraApp
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_KEY_NSCameraUsageDescription: "This app needs access to the camera to stream raw sensor pixels."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "This app needs access to the microphone to record audio for videos."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "This app needs access to save captured RAW photos and videos."
